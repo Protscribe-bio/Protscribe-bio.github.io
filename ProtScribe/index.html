@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProtScribe — Toward Bounded Recursive Self-Improvement in Protein Design</title>
+    <meta
+      name="description"
+      content="ProtScribe is a 9B text-conditioned protein design model. A knowledge graph turns its scores into a map of failures, and two stages of reinforcement learning turn those failures into the next curriculum."
+    />
+    <meta name="theme-color" content="#fbfaf7" />
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+    <link rel="canonical" href="https://protscribe-bio.github.io/ProtScribe/" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="ProtScribe — Toward Bounded Recursive Self-Improvement in Protein Design" />
+    <meta
+      property="og:description"
+      content="Synthetic supervision, a protein knowledge graph and two-stage reinforcement learning, in one training loop."
+    />
+    <meta property="og:image" content="https://protscribe-bio.github.io/figures/protscribe_fig2.jpg" />
+    <meta property="og:url" content="https://protscribe-bio.github.io/ProtScribe/" />
+
+    <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Inter-var.woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/site.css" />
+    <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+    <link rel="stylesheet" href="./assets/detail.css" />
+    <script src="../assets/js/site.js" defer></script>
+    <script src="./assets/detail.js" defer></script>
+  </head>
+
+  <body class="report-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="reading-progress" data-progress aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <div class="wrap">
+        <a class="brand" href="../" aria-label="ProtScribe — Shanghai Artificial Intelligence Laboratory">
+          <span class="brand-plate"><img class="lockup-full" src="../assets/img/sailab-lockup.png" alt="&#19978;&#28023;&#20154;&#24037;&#26234;&#33021;&#23454;&#39564;&#23460; · Shanghai Artificial Intelligence Laboratory" width="1299" height="126" /></span>
+          <img class="brand-mark" src="../assets/img/sailab-mark.png" alt="&#19978;&#28023;&#20154;&#24037;&#26234;&#33021;&#23454;&#39564;&#23460; · Shanghai Artificial Intelligence Laboratory" />
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-name">Prot<span>Scribe</span></span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+          <span></span><span></span><span></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <span class="nav-plate"><img src="../assets/img/sailab-lockup.png" alt="&#19978;&#28023;&#20154;&#24037;&#26234;&#33021;&#23454;&#39564;&#23460; · Shanghai Artificial Intelligence Laboratory" /></span>
+          <a href="../#works">Works</a>
+          <a href="./" class="is-active">ProtScribe</a>
+          <a href="#film">Film</a>
+          <a href="#results">Results</a>
+          <a class="nav-cta" href="#citation">Cite</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="page">
+      <section class="report-hero" aria-labelledby="page-title">
+        <div class="wrap">
+          <nav class="crumb" aria-label="Breadcrumb">
+            <a href="../">ProtScribe</a>
+            <span class="sep">/</span>
+            <a href="../#works">Works</a>
+          </nav>
+
+          <p class="publish-date">Technical report · December 2026</p>
+
+          <h1 id="page-title">Toward Bounded Recursive Self-Improvement in Protein Design</h1>
+
+          <p class="hero-deck">
+            Can a protein design model use its own failures to decide what to learn next? We study the question with
+            ProtScribe, a nine-billion-parameter model that generates protein sequences from natural-language
+            descriptions of function — and with the loop that turns its mistakes into the next training tasks.
+          </p>
+
+          <p class="hero-authors">
+            <strong>Han Zhang, Chen Tang, Aoran Wang, Mingxiao Li, Jinouwen Zhang, Linghao Kong, Yulin Li, Zhenyu
+            Yang, Jianyang Zhang, Rong Fu, Hengjie Li, Yizhou Wang, Wanli Ouyang, Shixiang Tang, Lei Bai</strong>
+          </p>
+          <p class="hero-affil">
+            Shanghai Artificial Intelligence Laboratory · The Chinese University of Hong Kong · Harbin Institute of
+            Technology
+          </p>
+
+          <div class="action-row">
+            <a class="btn btn--primary" href="https://www.biorxiv.org/content/10.64898/2026.12.01.770703v6.full.pdf" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 1.5h5.5L13.5 5v9.5h-9.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                <path d="M9.5 1.5V5h3.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg>
+              Paper (PDF)
+            </a>
+            <a class="btn" href="https://www.biorxiv.org/content/10.64898/2026.12.01.770703v6" target="_blank" rel="noopener">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M5.2 8.8 8.8 5.2M8.8 5.2H5.6M8.8 5.2v3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M11 8v2.4a1.6 1.6 0 0 1-1.6 1.6H3.6A1.6 1.6 0 0 1 2 10.4V4.6A1.6 1.6 0 0 1 3.6 3H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              bioRxiv
+            </a>
+            <a class="btn" href="#film">Watch the film</a>
+            <a class="btn" href="#figures">Figures</a>
+            <a class="btn" href="#citation">BibTeX</a>
+          </div>
+        </div>
+      </section>
+
+      <nav class="article-nav" aria-label="Article sections">
+        <div class="wrap">
+          <a class="nav-home" href="../">← Back</a>
+          <div class="article-links" data-article-links>
+            <a href="#overview">Overview</a>
+            <a href="#data">01 Data</a>
+            <a href="#knowledge">02 Diagnosis</a>
+            <a href="#curriculum">03 Curriculum</a>
+            <a href="#results">04 Results</a>
+            <a href="#figures">05 Figures</a>
+            <a href="#limits">06 Limitations</a>
+            <a href="#conclusion">Conclusion</a>
+            <a href="#citation">Citation</a>
+          </div>
+        </div>
+      </nav>
+
+      <section class="film-section" id="film">
+        <div class="wrap">
+          <h2 class="visually-hidden">Film</h2>
+          <figure class="video-block">
+            <div class="video-frame">
+              <span class="video-tag">Film · 95 s</span>
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="./video/protscribe-short-poster.jpg"
+                width="1280"
+                height="720"
+              >
+                <source src="./video/protscribe-short.mp4" type="video/mp4" />
+                Your browser does not support the video element.
+              </video>
+            </div>
+            <figcaption>
+              <span><b>A 95-second overview</b> of the model, the loop and the evidence.</span>
+              <span>Narration in English · seven acts</span>
+            </figcaption>
+          </figure>
+
+          <div class="video-row">
+            <figure class="video-block">
+              <div class="video-frame">
+                <span class="video-tag">Full brief · 4:45</span>
+                <video controls playsinline preload="metadata" poster="./video/protscribe-poster.jpg" width="1280" height="720">
+                  <source src="./video/protscribe.mp4" type="video/mp4" />
+                  Your browser does not support the video element.
+                </video>
+              </div>
+              <figcaption>
+                <span>The full walkthrough, including the data pipeline and the failure map.</span>
+              </figcaption>
+            </figure>
+
+            <div class="video-notes">
+              <h3>What the film covers</h3>
+              <ul>
+                <li><b>00:00</b> A description of function becomes a sequence.</li>
+                <li><b>00:26</b> Generate → evaluate → diagnose → build tasks → update.</li>
+                <li><b>00:57</b> 149M sequences compress to 92.71M representatives, then ~60B tokens.</li>
+                <li><b>01:47</b> A knowledge graph turns a score into a failure map.</li>
+                <li><b>02:19</b> Two RL stages: targeted, then compositional.</li>
+                <li><b>03:18</b> 14.92 → 23.74 → 29.18.</li>
+                <li><b>04:04</b> What the result does and does not establish.</li>
+              </ul>
+              <p class="video-notes-note">
+                All visuals are schematic or redrawn from the paper's figures; illustrative panels are labelled as
+                such on screen.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="article">
+        <!-- ---------------------------------------------------------- overview -->
+        <section class="section" id="overview" aria-labelledby="overview-title">
+          <div class="wrap">
+            <div class="section-body">
+              <div class="sec-head">
+                <span class="sec-num">00</span>
+                <h2 id="overview-title">Overview</h2>
+              </div>
+
+              <div class="prose">
+                <p class="lede">
+                  Text-conditioned protein design asks a model to turn a functional description into a sequence. Its
+                  binding constraint is supervision: annotations that link a sequence to a function have to be
+                  established experimentally, so they accumulate far more slowly than sequences can be generated.
+                </p>
+                <p>
+                  ProtScribe is our attempt to spend that scarce annotation where the model is still wrong. The system
+                  has two layers. The lower layer supplies coverage: a representative sequence collection, a
+                  machine-annotated corpus of roughly 60B tokens, and an evaluation protocol indexed by biological
+                  knowledge point. The upper layer decides where the next round of training is spent: a knowledge graph
+                  ranks what the current checkpoint still fails, and two stages of reinforcement learning turn those
+                  failures into prompts.
+                </p>
+                <p>
+                  The loop is deliberately <b>bounded</b>. Its scoring models — ProTrek for function, ESMFold for
+                  structure, InterProScan for domain recovery — and its curriculum rules stay fixed. What changes is
+                  the model and the tasks it is asked to solve. We report a single training trajectory with two RL
+                  stages, not many rounds of open-ended self-improvement.
+                </p>
+              </div>
+
+              <div class="stat-row reveal">
+                <div class="stat">
+                  <div class="stat-value">149<span>M</span></div>
+                  <div class="stat-label">Raw sequences</div>
+                  <div class="stat-note">TrEMBL extract before filtering.</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">92.71<span>M</span></div>
+                  <div class="stat-label">Representatives</div>
+                  <div class="stat-note">After QC and near-duplicate removal.</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">~60<span>B</span></div>
+                  <div class="stat-label">Training tokens</div>
+                  <div class="stat-note">Annotation-paired synthetic supervision.</div>
+                </div>
+              </div>
+
+              <figure class="figure figure--wide">
+                <div class="figure-frame">
+                  <img src="./figures/fig2_system.webp" alt="Diagram of the ProtScribe system: data and evaluation layer above, training curriculum below." width="1600" height="819" loading="lazy" />
+                </div>
+                <figcaption>
+                  <b>Figure 2.</b> The system in two layers. (a) Data and evaluation: 149M TrEMBL sequences pass
+                  quality control (141M) and near-redundancy removal (92.71M representatives), from which a
+                  machine-annotated corpus of about 60B tokens is synthesised in both directions. (b) Training
+                  curriculum: failure diagnosis selects the weakest 30% of knowledge points, an agent synthesises
+                  prompts for them, and the update closes the loop through supervised fine-tuning and two RL stages.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- --------------------------------------------------------------- data -->
+        <section class="section" id="data" aria-labelledby="data-title">
+          <div class="wrap">
+            <div class="section-body">
+              <div class="sec-head">
+                <span class="sec-num">01</span>
+                <h2 id="data-title">From 149M sequences to 60B tokens</h2>
+              </div>
+
+              <div class="prose">
+                <p>
+                  Before targeting weaknesses, the model needs a broad foundation. From 149M raw TrEMBL sequences,
+                  quality control keeps sequences of the twenty standard amino acids, without internal stop codons and
+                  with length between 30 and 1024 residues, leaving 141M. Near-redundancy removal at 90% identity and
+                  90% coverage then yields <b>92.71M representatives</b>.
+                </p>
+                <p>
+                  The pretraining corpus is synthesised from that representative base, not from a smaller sample:
+                  roughly <b>60B tokens</b> of annotation-paired supervision. The corpus is broad in annotation type but
+                  strongly imbalanced in volume — two InterPro-typed views account for 71.1% of rows, while the three
+                  auxiliary tracks hold 6.75%.
+                </p>
+              </div>
+
+              <div class="callout reveal">
+                <p>
+                  <span class="callout-title">Read carefully</span>
+                  A family-level clustering at 50% identity gives 35.33M clusters, and a 4M stratified sample is built
+                  from them. Both are used to <b>analyse coverage</b>; the pretraining corpus is synthesised from the
+                  92.71M near-redundancy representatives.
+                </p>
+              </div>
+
+              <div class="prose">
+                <h3>What the data teach</h3>
+                <p>
+                  The same annotation evidence is rendered in both directions — description to sequence for design,
+                  sequence to description for recognition — plus auxiliary question answering, enzyme classification
+                  and fold annotation, and composite prompts that require several conditions at once.
+                </p>
+              </div>
+
+              <figure class="figure figure--wide">
+                <div class="figure-frame">
+                  <img src="./figures/fig3a_compression.webp" alt="Compression profile of the sequence base from 149M to 4M." width="891" height="642" loading="lazy" />
+                </div>
+                <figcaption>
+                  <b>Figure 3a.</b> Compression profile of the sequence base. The pretraining corpus is synthesised
+                  from the 92.71M near-redundancy representatives; the 4M stratified sample bounds the coverage a much
+                  smaller base would retain.
+                </figcaption>
+              </figure>
+
+              <figure class="figure">
+                <div class="figure-frame">
+                  <img src="./figures/fig3b_mixture.webp" alt="Composition of the annotated training mixture by view." width="775" height="680" loading="lazy" />
+                </div>
+                <figcaption>
+                  <b>Figure 3b.</b> Composition of the annotated training mixture by view (proportional sample of
+                  798,286 rows). Two InterPro-typed views account for 71.1% of rows; the three auxiliary tracks for
+                  6.75%.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------------------------- knowledge -->
+        <section class="section" id="knowledge" aria-labelledby="knowledge-title">
+          <div class="wrap">
+            <div class="section-body">
+              <div class="sec-head">
+                <span class="sec-num">02</span>
+                <h2 id="knowledge-title">A knowledge graph instead of a score</h2>
+              </div>
+
+              <div class="prose">
+                <p>
+                  A single average score cannot say which capability is missing. Our protein knowledge graph links
+                  <b>1,078,423 PDB-chain cards</b> to GO, InterPro, Pfam, EC and CATH annotations and a free-text
+                  description. Each design prompt is anchored to one knowledge point — an InterPro entry or a GO term —
+                  so a failure can be attributed to a specific biological requirement.
+                </p>
+                <p>
+                  Every generated candidate is scored on four axes that separate validity, structural confidence,
+                  functional recovery and novelty: valid-sequence rate, mean ESMFold pLDDT, InterPro recovery and
+                  Novelty-Hard. The output of this protocol is a failure map indexed by knowledge point, and that map
+                  is what the curriculum consumes.
+                </p>
+              </div>
+
+              <figure class="figure figure--wide">
+                <div class="figure-frame">
+                  <img src="./figures/fig4_coverage.webp" alt="Heatmap of UniProt fields covering ProteinArena knowledge points." width="1600" height="977" loading="lazy" />
+                </div>
+                <figcaption>
+                  <b>Figure 4.</b> Which UniProt fields cover which ProteinArena knowledge point. Nine of the sixteen QA
+                  categories are complete, six partial, and one — hydrophobicity — has none; 97.1% of the 870 design
+                  prompts have a supporting field.
+                </figcaption>
+              </figure>
+
+              <div class="prose">
+                <p>
+                  The curriculum ranks knowledge points by a joint criterion over valid-sequence rate and InterPro
+                  recovery, then selects the <b>weakest 30%</b>. Structural confidence and novelty are not used for
+                  selection: pLDDT is a quality axis on which the model is comparatively strong, and novelty is a cost
+                  axis we do not optimise.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- --------------------------------------------------------- curriculum -->
+        <section class="section" id="curriculum" aria-labelledby="curriculum-title">
+          <div class="wrap">
+            <div class="section-body">
+              <div class="sec-head">
+                <span class="sec-num">03</span>
+                <h2 id="curriculum-title">Two stages, one reward model</h2>
+              </div>
+
+              <div class="prose">
+                <h3>Before RL: verifier-guided fine-tuning</h3>
+                <p>
+                  For each selected knowledge point the agent writes a targeted prompt, samples the current policy
+                  <i>N</i> times, scores the candidates with ProTrek and keeps the highest-scoring one — a Best@N rule.
+                  That pair becomes supervised fine-tuning data for the next checkpoint. Because ProTrek is a learned
+                  model rather than a formal verifier, the strength of this step is bounded by its calibration.
+                </p>
+
+                <h3>Stage 1 — retrieval-conditioned RL</h3>
+                <p>
+                  Relevant training data are retrieved from the corpus for each knowledge point to construct prompts,
+                  and ProTrek serves as the reward model. This stage operates inside the retrieval distribution: it
+                  pushes the policy toward the requirements it is being asked about.
+                </p>
+
+                <h3>Stage 2 — compositional RL</h3>
+                <p>
+                  The agent then collects the knowledge points the stage-one model still fails, pools them, and samples
+                  combinations rendered into new prompts. If the model is weak on <i>class-A enzyme</i> and on
+                  <i>β-sheet fold</i>, the loop constructs the composite task. Composites ask for requirement
+                  combinations that no single training prompt requested, so RL against the same ProTrek reward pushes
+                  the policy toward combinations it has not yet been rewarded for.
+                </p>
+              </div>
+
+              <div class="callout reveal">
+                <p>
+                  <span class="callout-title">The mechanism</span>
+                  The reward model is unchanged between stages; only the curriculum changes. Observed failures shape
+                  what the model is asked to learn next — which is what makes this a step toward recursive
+                  self-improvement rather than a bigger training run.
+                </p>
+              </div>
+
+              <div class="prose">
+                <p>
+                  The loop is bounded in a specific sense. Prompt templates, the recombination rule and the 30%
+                  threshold were all fixed by hand, and the verifiers never move. Automation covers diagnosis and data
+                  selection inside a fixed protocol; the protocol itself is set by the researchers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ------------------------------------------------------------ results -->
+        <section class="section" id="results" aria-labelledby="results-title">
+          <div class="wrap">
+            <div class="section-body">
+              <div class="sec-head">
+                <span class="sec-num">04</span>
+                <h2 id="results-title">Along one training trajectory</h2>
+              </div>
+
+              <div class="prose">
+                <p>
+                  On the ProTrek validation reward, the reported trajectory rises from <b>14.92</b> after supervised
+                  fine-tuning to <b>23.74</b> after stage one and <b>29.18</b> after stage two. On the harder
+                  benchmark prompts — the bottom 30% by baseline ProTrek score — the mean rises from 18.0 to 22.8
+                  between the two RL stages.
+                </p>
+              </div>
+
+              <div class="trajectory reveal">
+                <div class="traj-step">
+                  <div class="traj-value">14.92</div>
+                  <div class="traj-label">After SFT</div>
+                </div>
+                <div class="traj-arrow" aria-hidden="true">→</div>
+                <div class="traj-step">
+                  <div class="traj-value">23.74</div>
+                  <div class="traj-label">RL stage 1</div>
+                  <div class="traj-delta">+8.82</div>
+                </div>
+                <div class="traj-arrow" aria-hidden="true">→</div>
+                <div class="traj-step is-final">
+                  <div class="traj-value">29.18</div>
+                  <div class="traj-label">RL stage 2</div>
+                  <div class="traj-delta">+5.44</div>
+                </div>
+              </div>
+              <p class="table-note">
+                ProTrek validation reward on the ×100 scale used throughout the report. Reference points: Laboratory
+                Data 28.44, Claude Opus 5 25.24.
+              </p>
+
+              <div class="callout callout--warn reveal">
+                <p>
+                  <span class="callout-title">Attribution</span>
+                  The stage-2 increment coincides with a change of prompt distribution <b>and</b> with additional
+                  optimisation. The experiment does not isolate the effect of compositional prompts alone.
+                </p>
+              </div>
+
+              <figure class="figure figure--wide">
+                <div class="figure-frame">
+                  <img src="./figures/fig8_reward.webp" alt="Validation reward along the trajectory and decomposition of its increments." width="1600" height="707" loading="lazy" />
+                </div>
+                <figcaption>
+                  <b>Figure 8.</b> (a) Retrieval-conditioned RL and compositional RL along one trajectory; thin lines are
+                  per-checkpoint values, the thick line a 5-point mean. (b) Decomposition of the increments against the
+                  Laboratory Data and Claude Opus 5 references.
+                </figcaption>
+              </figure>
+
+              <div class="prose">
+                <h3>ProteinArena design track</h3>
+                <p>
+                  The benchmark covers 870 design prompts and scores each on valid-sequence rate, ESMFold pLDDT,
+                  InterPro recovery and Novelty-Hard. The supervised checkpoint evaluated with output validity filtering
+                  reaches <b>78.11%</b> mean InterPro recovery among retained candidates, the highest value in the
+                  comparison, 2.21 points above Claude Opus 5.
+                </p>
+              </div>
+
+              <div class="table-wrap">
+                <table class="results">
+                  <caption>
+                    <b>Text-conditioned protein design on ProteinArena.</b> All metrics on a 0–100 scale, over all 870
+                    design prompts. Higher is better except where noted. Rows for the four strongest references are
+                    shown for context; the full table of 23 configurations is in the paper.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Method</th>
+                      <th scope="col">Params</th>
+                      <th scope="col">SR ↑</th>
+                      <th scope="col">pLDDT ↑</th>
+                      <th scope="col">IPR recovery ↑</th>
+                      <th scope="col">Novelty-Hard ↑</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="group"><td colspan="6">Reference systems</td></tr>
+                    <tr>
+                      <td>Claude Opus 5 (0813)</td>
+                      <td>—</td>
+                      <td>79.89</td>
+                      <td>76.23</td>
+                      <td>75.90</td>
+                      <td>34.05</td>
+                    </tr>
+                    <tr>
+                      <td>Pinal<sup>‡</sup></td>
+                      <td>2B</td>
+                      <td>100.00</td>
+                      <td>80.33</td>
+                      <td>47.78</td>
+                      <td>38.60</td>
+                    </tr>
+                    <tr>
+                      <td>AMix2-dLLM</td>
+                      <td>4B</td>
+                      <td>69.31</td>
+                      <td>74.75</td>
+                      <td>62.61</td>
+                      <td>30.57</td>
+                    </tr>
+                    <tr>
+                      <td>Trion-1 (BDLM)</td>
+                      <td>4B</td>
+                      <td>62.18</td>
+                      <td>70.65</td>
+                      <td>47.50</td>
+                      <td>39.29</td>
+                    </tr>
+                    <tr class="group"><td colspan="6">ProtScribe configurations</td></tr>
+                    <tr class="is-ours">
+                      <td>ProtScribe+Filter<sup>∗</sup></td>
+                      <td>9B</td>
+                      <td>100.00</td>
+                      <td>77.69</td>
+                      <td class="best">78.11</td>
+                      <td>29.29</td>
+                    </tr>
+                    <tr class="is-ours">
+                      <td>ProtScribe-CPT</td>
+                      <td>9B</td>
+                      <td>93.07</td>
+                      <td>78.35</td>
+                      <td>69.66</td>
+                      <td>27.67</td>
+                    </tr>
+                    <tr class="is-ours">
+                      <td>ProtScribe</td>
+                      <td>9B</td>
+                      <td>99.89</td>
+                      <td>71.19</td>
+                      <td>68.09</td>
+                      <td>34.01</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">
+                <sup>∗</sup> The candidate set is filtered for validity, so its SR is quoted after filtering (100.00%)
+                and its recovery, pLDDT and novelty are computed on the retained candidates. <sup>‡</sup>
+                Likelihood-ranked best-of-10. Repetition metrics (Rep2, Rep5) are reported in the paper.
+              </p>
+
+              <figure class="figure figure--wide">
+                <div class="figure-frame">
+                  <img src="./figures/fig9_weakpoint.webp" alt="ProTrek score, pLDDT and validity for hard and easy prompt groups across four stages." width="1600" height="550" loading="lazy" />
+                </div>
+                <figcaption>
+                  <b>Figure 9.</b> Hard and easy prompt groups across the four reported stages. The hard group is the
+                  bottom 30% of prompts by baseline ProTrek score — a prompt split, not the knowledge-point set the
+                  curriculum targets.
+                </figcaption>
+              </figure>
+
+              <figure class="figure figure--wide">
+                <div class="figure-frame">
+                  <img src="./figures/fig7_chain.webp" alt="Chain of predicted structures for one design prompt: reference, CPT, SFT and RL." width="1600" height="587" loading="lazy" />
+                </div>
+                <figcaption>
+                  <b>Figure 7.</b> Chain of structures for one design prompt: methyltransferase domain 25. The reference
+                  is shown large on the left and three model outputs to its right, each an ESMFold prediction of the
+                  best-by-pLDDT of ten candidates, superposed on the reference. This prompt is one of 17 of 870 on
+                  which RL exceeds SFT by more than four pLDDT points — a favourable case, not the average effect.
+                </figcaption>
+              </figure>
+
+              <div class="prose">
+                <h3>Structural confidence does not track function</h3>
+                <p>
+                  Plotting pLDDT against InterPro recovery separates the field into systems that fold confidently but
+                  recover few required domains, and systems that recover more at lower structural confidence. Our
+                  configurations sit in the high-pLDDT, high-recovery corner. Novelty is the axis on which they score
+                  lowest, and we do not optimise for it.
+                </p>
+              </div>
+
+              <figure class="figure figure--wide">
+                <div class="figure-frame">
+                  <img src="./figures/fig5_pareto.webp" alt="Bubble chart of mean pLDDT against InterPro recovery for 23 configurations." width="1600" height="1096" loading="lazy" />
+                </div>
+                <figcaption>
+                  <b>Figure 5.</b> Mean ESMFold pLDDT and InterPro recovery for the 23 configurations of the main
+                  table. Marker area increases linearly with the reported valid-sequence rate. ProtScribe (filtered)
+                  has the highest reported recovery; Pinal the highest reported pLDDT.
+                </figcaption>
+              </figure>
+
+              <figure class="figure">
+                <div class="figure-frame">
+                  <img src="./figures/fig6_radar.webp" alt="Radar profiles of five design systems with parameter counts." width="1600" height="675" loading="lazy" />
+                </div>
+                <figcaption>
+                  <b>Figure 6.</b> Five design profiles with model size. Each axis uses its own scale; the right panel
+                  reports the underlying values, with parameter counts in billions.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- ------------------------------------------------------------ figures -->
+        <section class="section" id="figures" aria-labelledby="figures-title">
+          <div class="wrap">
+            <div class="section-body">
+              <div class="sec-head">
+                <span class="sec-num">05</span>
+                <h2 id="figures-title">Figures</h2>
+              </div>
+              <div class="prose">
+                <p>
+                  Every figure from the report, in order. Click a thumbnail to open the full-resolution image.
+                </p>
+              </div>
+
+              <div class="fig-grid">
+                <a class="fig-card" href="./figures/fig2_system.webp" target="_blank" rel="noopener">
+                  <span class="fig-thumb"><img src="./figures/fig2_system.webp" alt="" loading="lazy" /></span>
+                  <span class="fig-meta"><b>Fig. 2</b> System in two layers</span>
+                </a>
+                <a class="fig-card" href="./figures/fig1_milestone.webp" target="_blank" rel="noopener">
+                  <span class="fig-thumb"><img src="./figures/fig1_milestone.webp" alt="" loading="lazy" /></span>
+                  <span class="fig-meta"><b>Fig. 1</b> Reward from base model to stage 2</span>
+                </a>
+                <a class="fig-card" href="./figures/fig3a_compression.webp" target="_blank" rel="noopener">
+                  <span class="fig-thumb"><img src="./figures/fig3a_compression.webp" alt="" loading="lazy" /></span>
+                  <span class="fig-meta"><b>Fig. 3a</b> Sequence-base compression</span>
+                </a>
+                <a class="fig-card" href="./figures/fig3b_mixture.webp" target="_blank" rel="noopener">
+                  <span class="fig-thumb"><img src="./figures/fig3b_mixture.webp" alt="" loading="lazy" /></span>
+                  <span class="fig-meta"><b>Fig. 3b</b> Corpus composition</span>
+                </a>
+                <a class="fig-card" href="./figures/fig4_coverage.webp" target="_blank" rel="noopener">
+                  <span class="fig-thumb"><img src="./figures/fig4_coverage.webp" alt="" loading="lazy" /></span>
+                  <span class="fig-meta"><b>Fig. 4</b> Knowledge-point coverage</span>
+                </a>
+                <a class="fig-card" href="./figures/fig5_pareto.webp" target="_blank" rel="noopener">
+                  <span class="fig-thumb"><img src="./figures/fig5_pareto.webp" alt="" loading="lazy" /></span>
+                  <span class="fig-meta"><b>Fig. 5</b> Structure vs function</span>
+                </a>
+                <a class="fig-card" href="./figures/fig6_radar.webp" target="_blank" rel="noopener">
+                  <span class="fig-thumb"><img src="./figures/fig6_radar.webp" alt="" loading="lazy" /></span>
+                  <span class="fig-meta"><b>Fig. 6</b> Design profiles with size</span>
+                </a>
+                <a class="fig-card" href="./figures/fig7_chain.webp" target="_blank" rel="noopener">
+                  <span class="fig-thumb"><img src="./figures/fig7_chain.webp" alt="" loading="lazy" /></span>
+                  <span class="fig-meta"><b>Fig. 7</b> Chain of structures</span>
+                </a>
+                <a class="fig-card" href="./figures/fig8_reward.webp" target="_blank" rel="noopener">
+                  <span class="fig-thumb"><img src="./figures/fig8_reward.webp" alt="" loading="lazy" /></span>
+                  <span class="fig-meta"><b>Fig. 8</b> Reward and increments</span>
+                </a>
+                <a class="fig-card" href="./figures/fig9_weakpoint.webp" target="_blank" rel="noopener">
+                  <span class="fig-thumb"><img src="./figures/fig9_weakpoint.webp" alt="" loading="lazy" /></span>
+                  <span class="fig-meta"><b>Fig. 9</b> Hard vs easy prompts</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ------------------------------------------------------------- limits -->
+        <section class="section" id="limits" aria-labelledby="limits-title">
+          <div class="wrap">
+            <div class="section-body">
+              <div class="sec-head">
+                <span class="sec-num">06</span>
+                <h2 id="limits-title">What this does not establish</h2>
+              </div>
+
+              <div class="prose">
+                <p>
+                  These are computational results. Experimental validation remains necessary, and several properties of
+                  the study limit how far the numbers can be read.
+                </p>
+              </div>
+
+              <ul class="limit-list">
+                <li>
+                  <span class="limit-mark">01</span>
+                  <div>
+                    <strong>The reward is a learned model</strong>
+                    <span>ProTrek is not a formal verifier, so the strength of both the Best@N step and the RL reward is bounded by its calibration.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="limit-mark">02</span>
+                  <div>
+                    <strong>Predicted structure is not function</strong>
+                    <span>ESMFold confidence says a sequence folds plausibly; it does not show that the designed protein performs the requested chemistry.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="limit-mark">03</span>
+                  <div>
+                    <strong>One trajectory, no seed replication</strong>
+                    <span>The reported reward path comes from a single training run with two RL stages, and training budgets differ across checkpoints.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="limit-mark">04</span>
+                  <div>
+                    <strong>Stage 2 is not isolated</strong>
+                    <span>The second increment changes the prompt distribution and adds optimisation budget at the same time, so the two effects are not separated.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="limit-mark">05</span>
+                  <div>
+                    <strong>Recovery is quoted under filtering</strong>
+                    <span>The 78.11% InterPro recovery belongs to the validity-filtered SFT checkpoint, not to the two-stage RL trajectory.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="limit-mark">06</span>
+                  <div>
+                    <strong>Part of the protocol is manual</strong>
+                    <span>Prompt templates, the recombination rule and the 30% threshold were fixed by hand, and novelty is a cost axis we do not optimise.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- --------------------------------------------------------- conclusion -->
+        <section class="section" id="conclusion" aria-labelledby="conclusion-title">
+          <div class="wrap">
+            <div class="section-body">
+              <div class="sec-head">
+                <span class="sec-num">07</span>
+                <h2 id="conclusion-title">Conclusion</h2>
+              </div>
+
+              <div class="prose">
+                <p class="lede">
+                  The contribution is a workflow rather than a single score: synthetic data give breadth, a knowledge
+                  graph makes weaknesses identifiable, and two-stage reinforcement learning turns those weaknesses into
+                  an adaptive curriculum.
+                </p>
+                <p>
+                  ProtScribe is a step toward bounded recursive self-improvement in protein design — a loop in which the
+                  failures of one checkpoint help define the training tasks for the next, while the evaluators stay
+                  outside the model's control. Whether such a loop can be run for many rounds, and whether it survives
+                  contact with the wet lab, is the next question.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ----------------------------------------------------------- citation -->
+        <section class="section" id="citation" aria-labelledby="citation-title">
+          <div class="wrap">
+            <div class="section-body">
+              <div class="sec-head">
+                <span class="sec-num">08</span>
+                <h2 id="citation-title">Citation</h2>
+              </div>
+
+              <div class="cite-block">
+                <div class="cite-head">
+                  <span>BibTeX</span>
+                  <button class="copy-btn" type="button" data-copy="bibtex">Copy</button>
+                </div>
+                <pre id="bibtex" data-copy-target="bibtex">@techreport{zhang2026protscribe,
+  title       = {Toward Bounded Recursive Self-Improvement in Protein Design},
+  author      = {Zhang, Han and Tang, Chen and Wang, Aoran and Li, Mingxiao and
+                 Zhang, Jinouwen and Kong, Linghao and Li, Yulin and Yang, Zhenyu and
+                 Zhang, Jianyang and Fu, Rong and Li, Hengjie and Wang, Yizhou and
+                 Ouyang, Wanli and Tang, Shixiang and Bai, Lei},
+  year        = {2026},
+  month       = {December},
+  institution = {Shanghai Artificial Intelligence Laboratory},
+  note        = {Technical report},
+  url         = {https://www.biorxiv.org/content/10.64898/2026.12.01.770703v6}
+}</pre>
+              </div>
+
+              <p class="table-note">
+                Preprint: <a href="https://www.biorxiv.org/content/10.64898/2026.12.01.770703v6" target="_blank" rel="noopener">bioRxiv 10.64898/2026.12.01.770703</a>
+                · <a href="./paper.pdf" target="_blank" rel="noopener">PDF mirror</a>.
+                Correspondence: Shixiang Tang (<a href="mailto:tangshixiang@pjlab.org.cn">tangshixiang@pjlab.org.cn</a>).
+              </p>
+
+              <div class="report-end">
+                <span>ProtScribe · Shanghai Artificial Intelligence Laboratory</span>
+                <a href="../#works">← All works</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-bottom">
+          <span>© 2026 ProtScribe · Shanghai Artificial Intelligence Laboratory</span>
+          <span><a href="../">Home</a> · <a href="https://www.biorxiv.org/content/10.64898/2026.12.01.770703v6.full.pdf" target="_blank" rel="noopener">Paper</a> · <a href="https://www.biorxiv.org/content/10.64898/2026.12.01.770703v6" target="_blank" rel="noopener">bioRxiv</a> · <a href="#citation">BibTeX</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
