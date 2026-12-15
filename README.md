@@ -1,7 +1,10 @@
 # ProtScribe-bio.github.io
 
-Source of <https://protscribe-bio.github.io/> — the group site and the ProtScribe technical-report
-page. Static HTML, CSS and JavaScript. No build step, no external requests.
+Source of **<https://protscribe-bio.github.io/>** — the group site and the ProtScribe
+technical-report page. Static HTML, CSS and JavaScript. No build step, no external requests.
+
+Deployed from `main` (repository root) via GitHub Pages; every push republishes the site in about
+30 seconds.
 
 ```
 .
@@ -71,20 +74,18 @@ An editorial paper theme: warm off-white stock, deep teal accent, near-black ink
 
 ## Deploy
 
-The site is a GitHub **user/organisation** Pages site, so the repository must be named
-`ProtScribe-bio.github.io` (account `ProtScribe-bio`) and served from the branch root.
+Live: <https://protscribe-bio.github.io/> — organisation `Protscribe-bio`, public repository
+`Protscribe-bio.github.io`, Pages source *Deploy from a branch → `main` → `/ (root)`*.
+
+**Updating the site** — edit locally, then:
 
 ```bash
-git init
-git add .
-git commit -m "ProtScribe site"
-git branch -M main
-git remote add origin git@github.com:ProtScribe-bio/ProtScribe-bio.github.io.git
-git push -u origin main
+git add -A
+git commit -m "what changed"
+git push
 ```
 
-Then **Settings → Pages** → *Deploy from a branch* → `main` → `/ (root)`.
-The site appears at <https://protscribe-bio.github.io/> within a minute.
+Pages rebuilds automatically; nothing else to configure.
 
 Local preview:
 
@@ -93,8 +94,8 @@ python3 -m http.server 8123
 open http://127.0.0.1:8123/
 ```
 
-Videos and fonts are served from the same origin, so the only outbound link is the optional one to
-shlab.org.cn.
+Videos and fonts are served from the same origin, so the only outbound links are the optional ones
+to bioRxiv and shlab.org.cn.
 
 ## Content provenance
 
