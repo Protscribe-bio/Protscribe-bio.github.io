@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Gen-2 home — a dark cinematic stage over the paper-coloured site
+   ========================================================================== */
+
+:root {
+  --stage-bg: #05080e;
+  --stage-ink: #f2f6fa;
+  --stage-ink-2: #b9c6d6;
+  --stage-ink-3: #7d8ba0;
+  --stage-line: rgba(255, 255, 255, 0.14);
+  --glow: #6fdcef;
+}
+
+body.v2 {
+  background: var(--stage-bg);
+}
+
+/* ------------------------------------------------------------------ stage */
+
+.stage {
+  position: relative;
+  height: 340vh;
+  background: radial-gradient(120% 80% at 50% 0%, #0b1524 0%, #05080e 55%, #04060b 100%);
+  overflow: clip;
+}
+
+.stage-gl {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+}
+
+.stage-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(96deg, rgba(4, 6, 11, 0.97) 0%, rgba(4, 6, 11, 0.92) 34%, rgba(4, 6, 11, 0.66) 54%, rgba(4, 6, 11, 0.16) 72%, transparent 84%),
+    radial-gradient(58% 46% at 50% 44%, transparent 0%, rgba(4, 6, 11, 0.3) 62%, rgba(4, 6, 11, 0.85) 100%),
+    linear-gradient(180deg, rgba(4, 6, 11, 0.66) 0%, transparent 24%, transparent 72%, rgba(4, 6, 11, 0.9) 100%);
+}
+
+.stage-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+}
+
+/* fallback when WebGL is unavailable: a still, layered gradient */
+.stage-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 34% at 62% 42%, rgba(111, 220, 239, 0.16) 0%, transparent 70%),
+    radial-gradient(34% 30% at 34% 60%, rgba(255, 110, 100, 0.1) 0%, transparent 72%);
+  display: none;
+}
+body.no-gl .stage-fallback {
+  display: block;
+}
+
+/* ------------------------------------------------------------------- acts */
+
+.act {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.act--hero {
+  top: 0;
+}
+.act--diagnose {
+  top: 110vh;
+}
+.act--curriculum {
+  top: 214vh;
+}
+
+.act-inner {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 32px;
+  will-change: opacity, transform;
+}
+.act--diagnose .act-inner,
+.act--curriculum .act-inner {
+  max-width: 760px;
+  margin-left: max(32px, calc((100vw - var(--max)) / 2));
+  margin-right: auto;
+}
+
+.act .act-inner > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: none;
+}
+
+.stage-kicker {
+  margin: 0 0 26px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--glow);
+}
+
+.stage-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 650;
+  font-size: clamp(42px, 6.4vw, 86px);
+  line-height: 0.99;
+  letter-spacing: -0.042em;
+  color: var(--stage-ink);
+  text-wrap: balance;
+  text-shadow: 0 0 90px rgba(111, 220, 239, 0.22);
+}
+.stage-title em {
+  font-style: normal;
+  background: linear-gradient(96deg, #8fe9f7 0%, #6fd7ef 38%, #b9a7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stage-lede {
+  margin: 26px 0 0;
+  max-width: 620px;
+  font-size: clamp(15px, 1.25vw, 17.5px);
+  line-height: 1.68;
+  color: var(--stage-ink-2);
+}
+
+.stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+.stage-actions .btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--stage-line);
+  color: var(--stage-ink);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+.stage-actions .btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(111, 220, 239, 0.5);
+  color: #fff;
+}
+.stage-actions .btn--primary {
+  background: var(--stage-ink);
+  border-color: var(--stage-ink);
+  color: #05080e;
+}
+.stage-actions .btn--primary:hover {
+  background: var(--glow);
+  border-color: var(--glow);
+  color: #04121a;
+}
+
+.stage-cue {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 58px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--stage-ink-3);
+}
+.cue-line {
+  display: block;
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(180deg, rgba(111, 220, 239, 0.8), transparent);
+  animation: cue 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: top;
+}
+@keyframes cue {
+  0% { transform: scaleY(0.2); opacity: 0.2; }
+  45% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+.stage-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 34px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  flex-wrap: wrap;
+  padding: 0 32px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stage-ink-3);
+}
+.stage-meta b {
+  color: var(--stage-ink);
+  font-weight: 500;
+  margin-right: 5px;
+}
+
+.act-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 620;
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.036em;
+  color: var(--stage-ink);
+  text-wrap: balance;
+  text-shadow: 0 0 70px rgba(111, 220, 239, 0.16);
+}
+
+.act-body {
+  margin: 24px 0 0;
+  max-width: 560px;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.7;
+  color: var(--stage-ink-2);
+}
+
+.act-list {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+}
+.act-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--stage-ink-3);
+  border-top: 1px solid var(--stage-line);
+  padding-top: 12px;
+}
+.act-list span {
+  flex: none;
+  min-width: 108px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--glow);
+}
+
+.act-chain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.chain-step {
+  position: relative;
+  padding: 10px 16px 20px;
+  border: 1px solid var(--stage-line);
+  border-radius: 10px;
+  color: var(--stage-ink-2);
+  background: rgba(255, 255, 255, 0.04);
+}
+.chain-step em {
+  position: absolute;
+  left: 16px;
+  bottom: 5px;
+  font-style: normal;
+  font-size: 10px;
+  color: #6ee7a8;
+  letter-spacing: 0.04em;
+}
+.chain-step--hot {
+  border-color: rgba(255, 110, 100, 0.5);
+  background: rgba(255, 110, 100, 0.1);
+  color: #ffd9d4;
+}
+.chain-arrow {
+  color: var(--stage-ink-3);
+}
+
+/* --------------------------------------------------------- paper section */
+
+.paper {
+  position: relative;
+  z-index: 6;
+  background: var(--paper);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 -60px 120px -60px rgba(0, 0, 0, 0.9);
+}
+.paper .works {
+  padding-top: 96px;
+}
+
+/* -------------------------------------------------------------------- film */
+
+.film {
+  padding: 8px 0 96px;
+}
+.film-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 26px;
+  margin-top: 40px;
+  align-items: start;
+}
+.film-card {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.film-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #04070c;
+  object-fit: cover;
+}
+.film-card figcaption {
+  padding: 12px 16px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--line);
+}
+.film-card figcaption b {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------- responsive */
+
+@media (max-width: 1000px) {
+  .film-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .stage {
+    height: 300vh;
+  }
+  .act--diagnose {
+    top: 100vh;
+  }
+  .act--curriculum {
+    top: 195vh;
+  }
+  .act--diagnose .act-inner,
+  .act--curriculum .act-inner {
+    margin-left: 0;
+    max-width: 100%;
+  }
+  .stage-title {
+    font-size: clamp(38px, 10.5vw, 54px);
+  }
+  .stage-cue,
+  .stage-meta {
+    display: none;
+  }
+  .act-list li {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .act-list span {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue-line {
+    animation: none;
+  }
+}

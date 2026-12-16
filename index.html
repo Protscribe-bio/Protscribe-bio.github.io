@@ -3,39 +3,42 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ProtScribe — AI for protein design</title>
+    <title>ProtScribe — Protein design that learns from failure</title>
     <meta
       name="description"
       content="ProtScribe is a protein intelligence group at the Shanghai AI Laboratory. We build models that learn from their own failures: text-conditioned protein design, synthetic supervision, knowledge-graph diagnosis and two-stage reinforcement learning."
     />
-    <meta name="theme-color" content="#fbfaf7" />
+    <meta name="theme-color" content="#05080e" />
     <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
     <link rel="canonical" href="https://protscribe-bio.github.io/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="ProtScribe — AI for protein design" />
+    <meta property="og:title" content="ProtScribe — Protein design that learns from failure" />
     <meta
       property="og:description"
-      content="Protein design that learns from its own failures: a 9B model, a knowledge-graph curriculum, and two-stage reinforcement learning."
+      content="A 9B model, a knowledge-graph curriculum and two stages of reinforcement learning — one training loop that turns a model's own failures into its next tasks."
     />
     <meta property="og:image" content="https://protscribe-bio.github.io/figures/protscribe_fig2.jpg" />
     <meta property="og:url" content="https://protscribe-bio.github.io/" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/Inter-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/JetBrainsMono-var.woff2" crossorigin />
     <link rel="stylesheet" href="./assets/css/site.css" />
-    <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+    <link rel="stylesheet" href="./assets/css/home2.css" />
     <script src="./assets/js/site.js" defer></script>
+    <script src="./assets/js/home2.js" defer></script>
+    <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   </head>
 
-  <body>
+  <body class="v2">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-header>
       <div class="wrap">
         <a class="brand" href="./" aria-label="ProtScribe — Shanghai Artificial Intelligence Laboratory">
-          <span class="brand-plate"><img class="lockup-full" src="./assets/img/sailab-lockup.png" alt="&#19978;&#28023;&#20154;&#24037;&#26234;&#33021;&#23454;&#39564;&#23460; · Shanghai Artificial Intelligence Laboratory" width="1299" height="126" /></span>
-          <img class="brand-mark" src="./assets/img/sailab-mark.png" alt="&#19978;&#28023;&#20154;&#24037;&#26234;&#33021;&#23454;&#39564;&#23460; · Shanghai Artificial Intelligence Laboratory" />
+          <span class="brand-plate"><img class="lockup-full" src="./assets/img/sailab-lockup.png" alt="上海人工智能实验室 · Shanghai Artificial Intelligence Laboratory" width="1299" height="126" /></span>
+          <img class="brand-mark" src="./assets/img/sailab-mark.png" alt="上海人工智能实验室 · Shanghai Artificial Intelligence Laboratory" />
           <span class="brand-divider" aria-hidden="true"></span>
           <span class="brand-name">Prot<span>Scribe</span></span>
         </a>
@@ -46,209 +49,268 @@
         </button>
 
         <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <span class="nav-plate"><img src="./assets/img/sailab-lockup.png" alt="&#19978;&#28023;&#20154;&#24037;&#26234;&#33021;&#23454;&#39564;&#23460; · Shanghai Artificial Intelligence Laboratory" /></span>
+          <span class="nav-plate"><img src="./assets/img/sailab-lockup.png" alt="上海人工智能实验室 · Shanghai Artificial Intelligence Laboratory" /></span>
           <a href="#works">Works</a>
-          <a href="#about">About</a>
-          <a href="./ProtScribe/">ProtScribe</a>
-          <a href="./ProtScribe/#film">Film</a>
-          <a href="./ProtScribe/#results">Results</a>
+          <a href="#approach">Approach</a>
+          <a href="#film">Film</a>
+          <a href="./ProtScribe/">Report</a>
           <a class="nav-cta" href="./ProtScribe/#citation">Cite</a>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="wrap">
-          <p class="eyebrow reveal">AI × Protein · Self-improving design</p>
+      <!-- ============================================================ stage -->
+      <section class="stage" id="stage" aria-label="ProtScribe in three movements">
+        <canvas class="stage-gl" id="gl" aria-hidden="true"></canvas>
+        <div class="stage-vignette" aria-hidden="true"></div>
+        <div class="stage-grain" aria-hidden="true"></div>
+        <div class="stage-fallback" aria-hidden="true"></div>
 
-          <h1 id="hero-title" class="reveal">Protein design that <br /><em>learns from failure</em></h1>
-
-          <p class="hero-tagline reveal">
-            Reading a protein is not the same as writing one. We build models that read a function in language,
-            write it as a sequence, and turn the places where that sequence falls short into the next thing they
-            learn.
-          </p>
-
-          <p class="hero-intro reveal">
-            ProtScribe is a protein intelligence group at the Shanghai Artificial Intelligence Laboratory, with
-            collaborators at The Chinese University of Hong Kong and Harbin Institute of Technology. We pair
-            synthetic supervision at scale with knowledge-graph diagnosis and reinforcement-learning curricula —
-            and tie every number we report to the checkpoint that produced it.
-          </p>
-
-          <p class="hero-creed reveal">Failure, once it can be named, becomes curriculum.</p>
-
-          <div class="hero-actions reveal">
-            <a class="btn btn--primary" href="./ProtScribe/">
-              Read the technical report
-              <svg class="arrow" width="15" height="10" viewBox="0 0 15 10" fill="none" aria-hidden="true">
-                <path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a class="btn" href="./ProtScribe/#film">Watch the 95-second film</a>
-            <a class="btn" href="./ProtScribe/#citation">BibTeX</a>
+        <div class="act act--hero" data-act="0">
+          <div class="act-inner wrap">
+            <p class="stage-kicker">AI × Protein · Self-improving design</p>
+            <h1 class="stage-title">
+              Protein design that<br /><em>learns from failure</em>
+            </h1>
+            <p class="stage-lede">
+              Reading a protein is not the same as writing one. We build models that read a function in language,
+              write it as a sequence, and turn the places where that sequence falls short into the next thing they
+              learn.
+            </p>
+            <div class="stage-actions">
+              <a class="btn btn--primary" href="./ProtScribe/">
+                Read the technical report
+                <svg class="arrow" width="15" height="10" viewBox="0 0 15 10" fill="none" aria-hidden="true">
+                  <path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="#film">Watch the film</a>
+            </div>
+            <div class="stage-cue" aria-hidden="true">
+              <span>Scroll</span>
+              <span class="cue-line"></span>
+            </div>
           </div>
-
-          <div class="hero-meta reveal">
+          <div class="stage-meta">
             <span><b>9B</b> parameters</span>
-            <span><b>~60B</b> training tokens</span>
+            <span><b>~60B</b> tokens</span>
             <span><b>1.08M</b> knowledge cards</span>
-            <span><b>870</b> design prompts</span>
-            <span><b>2</b> RL stages</span>
+            <span><b>870</b> prompts</span>
+          </div>
+        </div>
+
+        <div class="act act--diagnose" data-act="1">
+          <div class="act-inner wrap">
+            <p class="stage-kicker">01 — Diagnose</p>
+            <h2 class="act-title">A score hides<br />what is missing.</h2>
+            <p class="act-body">
+              Every prompt is anchored to a biological knowledge point. Evaluation returns a map — which requirement
+              failed, and by how much — and the curriculum spends its next round on the weakest 30%.
+            </p>
+            <ul class="act-list">
+              <li><span>1,078,423</span> PDB-chain cards, each linked to GO · InterPro · Pfam · EC · CATH</li>
+              <li><span>4 axes</span> valid sequence, pLDDT, InterPro recovery, novelty</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="act act--curriculum" data-act="2">
+          <div class="act-inner wrap">
+            <p class="stage-kicker">02 — Rebuild the curriculum</p>
+            <h2 class="act-title">Failure becomes<br />the next task.</h2>
+            <p class="act-body">
+              Stage one targets each weak point with a retrieved prompt. Stage two recombines what still fails into
+              new multi-constraint prompts. The reward model never changes; the curriculum does.
+            </p>
+            <div class="act-chain" aria-label="Training trajectory">
+              <span class="chain-step">SFT</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-step">RL stage 1<em>+8.82</em></span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-step chain-step--hot">RL stage 2<em>+5.44</em></span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="works" id="works" aria-labelledby="works-title">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <div>
-              <p class="section-kicker">Selected research</p>
-              <h2 id="works-title">Works</h2>
+      <!-- ============================================================ paper -->
+      <div class="paper">
+        <section class="works" id="works" aria-labelledby="works-title">
+          <div class="wrap">
+            <div class="section-head reveal">
+              <div>
+                <p class="section-kicker">Selected research</p>
+                <h2 id="works-title">Works</h2>
+              </div>
+              <p class="section-note">Models, training methods and benchmarks for protein intelligence.</p>
             </div>
-            <p class="section-note">Models, training methods and benchmarks for protein intelligence.</p>
-          </div>
 
-          <div class="works-layout">
-            <div>
-              <div class="work-grid" id="work-grid">
-                <article class="work-card work-card--feature reveal" data-year="2026" data-category="report">
-                  <div class="work-media">
-                    <img
-                      src="./figures/protscribe_fig2.webp"
-                      alt="Figure 2: the ProtScribe system in two layers — synthetic data and evaluation above, training curriculum below"
-                      width="1200"
-                      height="675"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div class="work-body">
-                    <a class="work-tag work-tag--link" href="https://www.biorxiv.org/content/10.64898/2026.12.01.770703v6" target="_blank" rel="noopener">
-                      Technical report
-                      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                        <path d="M3.2 8.8 8.8 3.2M8.8 3.2H4.6M8.8 3.2v4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      <span class="visually-hidden">on bioRxiv (opens in a new tab)</span>
-                    </a>
-                    <h3 class="work-title"><a href="./ProtScribe/">ProtScribe</a></h3>
-                    <p class="work-desc">
-                      Toward bounded recursive self-improvement in protein design. A 9B sequence–text model trained on
-                      synthetic supervision, diagnosed with a protein knowledge graph, and updated by two stages of
-                      reinforcement learning that recombine its remaining failures into new tasks.
-                    </p>
-                    <div class="work-foot">
-                      <span>2026 · Shanghai AI Laboratory</span>
-                      <a class="work-cta" href="./ProtScribe/">
-                        View details
-                        <svg class="arrow" width="14" height="10" viewBox="0 0 15 10" fill="none" aria-hidden="true">
-                          <path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                      </a>
+            <div class="works-layout">
+              <div>
+                <div class="work-grid" id="work-grid">
+                  <article class="work-card work-card--feature reveal" data-year="2026" data-category="report">
+                    <div class="work-media">
+                      <img
+                        src="./figures/protscribe_fig2.webp"
+                        alt="Figure 2: the ProtScribe system in two layers — synthetic data and evaluation above, training curriculum below"
+                        width="1200"
+                        height="675"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
-                  </div>
-                </article>
+                    <div class="work-body">
+                      <a class="work-tag work-tag--link" href="https://www.biorxiv.org/content/10.64898/2026.12.01.770703v6" target="_blank" rel="noopener">
+                        Technical report
+                        <svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                          <path d="M3.2 8.8 8.8 3.2M8.8 3.2H4.6M8.8 3.2v4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span class="visually-hidden">on bioRxiv (opens in a new tab)</span>
+                      </a>
+                      <h3 class="work-title"><a href="./ProtScribe/">ProtScribe</a></h3>
+                      <p class="work-desc">
+                        Toward bounded recursive self-improvement in protein design. A 9B sequence–text model trained
+                        on synthetic supervision, diagnosed with a protein knowledge graph, and updated by two stages
+                        of reinforcement learning that recombine its remaining failures into new tasks.
+                      </p>
+                      <div class="work-foot">
+                        <span>2026 · Shanghai AI Laboratory</span>
+                        <a class="work-cta" href="./ProtScribe/">
+                          View details
+                          <svg class="arrow" width="14" height="10" viewBox="0 0 15 10" fill="none" aria-hidden="true">
+                            <path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+                <p class="works-more reveal">Further models from the group are in preparation.</p>
               </div>
 
-              <p class="works-more reveal">
-                Further models from the group are in preparation.
-              </p>
+              <aside class="works-aside" aria-labelledby="filters-title">
+                <section class="aside-block" aria-labelledby="filters-title">
+                  <p class="aside-kicker">Filters</p>
+                  <h3 id="filters-title">Filter works</h3>
+                  <fieldset class="filter-group">
+                    <legend>Release year</legend>
+                    <div class="filter-tags">
+                      <button class="chip" type="button" data-filter-year="2026" aria-pressed="false">2026</button>
+                    </div>
+                  </fieldset>
+                  <fieldset class="filter-group">
+                    <legend>Category</legend>
+                    <div class="filter-tags">
+                      <button class="chip" type="button" data-filter-category="report" aria-pressed="false">Technical report</button>
+                    </div>
+                  </fieldset>
+                  <button class="filter-clear" type="button" data-filter-clear disabled>Clear filters</button>
+                  <p class="filter-status" role="status" aria-live="polite" data-filter-status></p>
+                </section>
+
+                <section class="aside-block" aria-labelledby="timeline-title">
+                  <p class="aside-kicker">Chronology</p>
+                  <h3 id="timeline-title">Release timeline</h3>
+                  <ul class="timeline">
+                    <li>
+                      <time datetime="2026-12">Dec 2026</time>
+                      <a href="./ProtScribe/">ProtScribe: Toward Bounded Recursive Self-Improvement in Protein Design</a>
+                    </li>
+                  </ul>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ------------------------------------------------------- film -->
+        <section class="film" id="film" aria-labelledby="film-title">
+          <div class="wrap">
+            <div class="section-head reveal">
+              <div>
+                <p class="section-kicker">Film</p>
+                <h2 id="film-title">The loop, in motion</h2>
+              </div>
+              <p class="section-note">One training trajectory, from a written function to a designed sequence.</p>
             </div>
 
-            <aside class="works-aside" aria-labelledby="filters-title">
-              <section class="aside-block" aria-labelledby="filters-title">
-                <p class="aside-kicker">Filters</p>
-                <h3 id="filters-title">Filter works</h3>
+            <div class="film-grid">
+              <figure class="film-card film-card--main reveal">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="./ProtScribe/video/protscribe-short-poster.jpg"
+                  width="1280"
+                  height="720"
+                >
+                  <source src="./ProtScribe/video/protscribe-short.mp4" type="video/mp4" />
+                </video>
+                <figcaption><b>95-second overview</b> · seven acts, narrated</figcaption>
+              </figure>
 
-                <fieldset class="filter-group">
-                  <legend>Release year</legend>
-                  <div class="filter-tags">
-                    <button class="chip" type="button" data-filter-year="2026" aria-pressed="false">2026</button>
-                  </div>
-                </fieldset>
-
-                <fieldset class="filter-group">
-                  <legend>Category</legend>
-                  <div class="filter-tags">
-                    <button class="chip" type="button" data-filter-category="report" aria-pressed="false">
-                      Technical report
-                    </button>
-                  </div>
-                </fieldset>
-
-                <button class="filter-clear" type="button" data-filter-clear disabled>Clear filters</button>
-                <p class="filter-status" role="status" aria-live="polite" data-filter-status></p>
-              </section>
-
-              <section class="aside-block" aria-labelledby="timeline-title">
-                <p class="aside-kicker">Chronology</p>
-                <h3 id="timeline-title">Release timeline</h3>
-                <ul class="timeline">
-                  <li>
-                    <time datetime="2026-12">Dec 2026</time>
-                    <a href="./ProtScribe/">ProtScribe: Toward Bounded Recursive Self-Improvement in Protein Design</a>
-                  </li>
-                </ul>
-              </section>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section class="about" id="about" aria-labelledby="about-title">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <div>
-              <p class="section-kicker">How we work</p>
-              <h2 id="about-title">Three commitments</h2>
+              <figure class="film-card reveal">
+                <video controls playsinline preload="none" poster="./ProtScribe/video/protscribe-poster.jpg" width="1280" height="720">
+                  <source src="./ProtScribe/video/protscribe.mp4" type="video/mp4" />
+                </video>
+                <figcaption><b>Full brief</b> · 4:45, data pipeline to failure map</figcaption>
+              </figure>
             </div>
-            <p class="section-note">
-              A research group is defined by what it refuses to skip. These are ours.
-            </p>
           </div>
+        </section>
 
-          <div class="principles">
-            <article class="principle reveal">
-              <span class="principle-num">01</span>
-              <h3>Supervision is the bottleneck, not capacity</h3>
-              <p>
-                Functional annotations are established at the bench and accumulate far more slowly than sequences
-                can be generated. We treat label budget as the scarce resource, and spend it where the current model
-                is still wrong.
-              </p>
-            </article>
+        <!-- ------------------------------------------------------ approach -->
+        <section class="about" id="approach" aria-labelledby="approach-title">
+          <div class="wrap">
+            <div class="section-head reveal">
+              <div>
+                <p class="section-kicker">How we work</p>
+                <h2 id="approach-title">Three commitments</h2>
+              </div>
+              <p class="section-note">A research group is defined by what it refuses to skip. These are ours.</p>
+            </div>
 
-            <article class="principle reveal">
-              <span class="principle-num">02</span>
-              <h3>A score is not a signal. A failure map is</h3>
-              <p>
-                One average hides which capability is missing. Every prompt in our corpus is anchored to a
-                biological knowledge point, so a failure can be named, ranked and targeted instead of averaged away.
-              </p>
-            </article>
+            <div class="principles">
+              <article class="principle reveal">
+                <span class="principle-num">01</span>
+                <h3>Supervision is the bottleneck, not capacity</h3>
+                <p>
+                  Functional annotations are established at the bench and accumulate far more slowly than sequences
+                  can be generated. We treat label budget as the scarce resource, and spend it where the current model
+                  is still wrong.
+                </p>
+              </article>
+              <article class="principle reveal">
+                <span class="principle-num">02</span>
+                <h3>A score is not a signal. A failure map is</h3>
+                <p>
+                  One average hides which capability is missing. Every prompt in our corpus is anchored to a
+                  biological knowledge point, so a failure can be named, ranked and targeted instead of averaged away.
+                </p>
+              </article>
+              <article class="principle reveal">
+                <span class="principle-num">03</span>
+                <h3>Self-improvement must stay bounded</h3>
+                <p>
+                  Our evaluators — functional, structural, domain-level — sit outside the model and do not move. What
+                  changes is the model and the curriculum, never the definition of success.
+                </p>
+              </article>
+            </div>
 
-            <article class="principle reveal">
-              <span class="principle-num">03</span>
-              <h3>Self-improvement must stay bounded</h3>
-              <p>
-                Our evaluators — functional, structural, domain-level — sit outside the model and do not move.
-                What changes is the model and the curriculum, never the definition of success.
+            <div class="about-team reveal">
+              <p class="about-team-label">The group</p>
+              <p class="about-team-text">
+                We work on protein–language models, data engines and self-improving training loops at the
+                <a href="https://www.shlab.org.cn/" target="_blank" rel="noopener">Shanghai Artificial Intelligence Laboratory</a>,
+                together with collaborators at The Chinese University of Hong Kong and Harbin Institute of Technology.
+                Our first public model is <a href="./ProtScribe/">ProtScribe</a>.
               </p>
-            </article>
+            </div>
           </div>
-
-          <div class="about-team reveal">
-            <p class="about-team-label">The group</p>
-            <p class="about-team-text">
-              We work on protein–language models, data engines and self-improving training loops at the
-              <a href="https://www.shlab.org.cn/" target="_blank" rel="noopener">Shanghai Artificial Intelligence Laboratory</a>,
-              together with collaborators at The Chinese University of Hong Kong and Harbin Institute of Technology.
-              Our first public model is <a href="./ProtScribe/">ProtScribe</a>.
-            </p>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -256,8 +318,7 @@
         <div class="footer-top">
           <div class="footer-brand">
             <a class="brand" href="./" aria-label="ProtScribe — Shanghai Artificial Intelligence Laboratory">
-              <span class="brand-plate"><img class="lockup-full" src="./assets/img/sailab-lockup.png" alt="&#19978;&#28023;&#20154;&#24037;&#26234;&#33021;&#23454;&#39564;&#23460; · Shanghai Artificial Intelligence Laboratory" width="1299" height="126" /></span>
-          <img class="brand-mark" src="./assets/img/sailab-mark.png" alt="&#19978;&#28023;&#20154;&#24037;&#26234;&#33021;&#23454;&#39564;&#23460; · Shanghai Artificial Intelligence Laboratory" />
+              <span class="brand-plate"><img class="lockup-full" src="./assets/img/sailab-lockup.png" alt="上海人工智能实验室 · Shanghai Artificial Intelligence Laboratory" width="1299" height="126" /></span>
               <span class="brand-divider" aria-hidden="true"></span>
               <span class="brand-name">Prot<span>Scribe</span></span>
             </a>
@@ -272,7 +333,7 @@
               <h4>Works</h4>
               <ul>
                 <li><a href="./ProtScribe/">ProtScribe</a></li>
-                <li><a href="./ProtScribe/#film">Film</a></li>
+                <li><a href="#film">Film</a></li>
                 <li><a href="./ProtScribe/#results">Results</a></li>
               </ul>
             </div>
@@ -282,7 +343,6 @@
                 <li><a href="https://www.biorxiv.org/content/10.64898/2026.12.01.770703v6.full.pdf" target="_blank" rel="noopener">Paper (PDF)</a></li>
                 <li><a href="https://www.biorxiv.org/content/10.64898/2026.12.01.770703v6" target="_blank" rel="noopener">bioRxiv</a></li>
                 <li><a href="./ProtScribe/#citation">BibTeX</a></li>
-                <li><a href="./ProtScribe/#figures">Figures</a></li>
               </ul>
             </div>
             <div class="footer-col">
