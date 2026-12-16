@@ -206,6 +206,9 @@
 .video-block {
   margin: 0;
 }
+.video-block + .video-block {
+  margin-top: 34px;
+}
 .video-frame {
   position: relative;
   border-radius: 16px;

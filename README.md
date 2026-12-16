@@ -9,6 +9,10 @@ Deployed from `main` (repository root) via GitHub Pages; every push republishes 
 ```
 .
 ├── index.html                 # home: hero (vision + team), works grid, about, timeline
+├── assets/js/protein-scene.js # WebGL stage (three.js + custom GLSL)
+├── assets/js/home2.js         # scroll orchestration for the stage
+├── assets/js/three.module.js  # three.js r169, vendored
+├── assets/data/protein.json   # Cα trace + map layout
 ├── ProtScribe/
 │   ├── index.html             # report page
 │   ├── paper.pdf              # the report itself (7.8 MB)
@@ -16,6 +20,7 @@ Deployed from `main` (repository root) via GitHub Pages; every push republishes 
 │   ├── assets/detail.js       # reading progress, section nav, citation copy
 │   ├── figures/*.webp         # paper figures, web-sized (10 files, ~570 KB total)
 │   └── video/
+│       ├── film-trailer.mp4            # 74 s 3D trailer (1280×720, ~13 MB)
 │       ├── protscribe-short.mp4        # 95 s film   (1280×720, ~3.6 MB)
 │       ├── protscribe.mp4              # full brief  (4:45,  1280×720, ~11 MB)
 │       ├── protscribe-short-poster.jpg
@@ -31,7 +36,26 @@ Deployed from `main` (repository root) via GitHub Pages; every push republishes 
 
 ## Look
 
-An editorial paper theme: warm off-white stock, deep teal accent, near-black ink.
+Two registers, one system. The **home stage** is a dark, cinematic WebGL scene; everything below it —
+and the report page — is an editorial paper theme.
+
+### The stage (home)
+
+- **Real geometry.** `assets/data/protein.json` holds a Cα trace (256 residues, radius of gyration
+  normalised to 1) exported from a mmCIF structure, plus a Fibonacci-sphere layout and 2-NN edges
+  for the map state.
+- **Renderer.** three.js r169 (vendored, 1.2 MB raw) with hand-written GLSL: a tube with a fresnel
+  rim, an additive halo pass, twinkling point markers, a line layer and drifting dust. One scroll
+  progress value drives the camera orbit, the dolly, the morph and a red "failure patch" mask.
+- **Three acts**, 340vh of scroll: *the model* → *diagnose* → *rebuild the curriculum*; the copy for
+  each act fades in and out from the same progress value.
+- **Fallback.** Without WebGL (or with `prefers-reduced-motion`) the canvas is skipped and a static
+  gradient stands in; the copy is still readable.
+- **Cost.** ~1.2 MB of JS, one 14 KB data file, no external requests.
+
+### The paper pages
+
+Warm off-white stock, deep teal accent, near-black ink.
 
 - **Base**: `--paper #fbfaf7`, cards on pure white, footer on `#f5f3ee`. One accent — deep teal
   `#0b6572`, not the cobalt blue of the reference sites; a faint violet appears only in the hero

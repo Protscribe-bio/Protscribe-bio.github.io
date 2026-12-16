@@ -327,10 +327,15 @@ body.no-gl .stage-fallback {
 }
 .film-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 26px;
   margin-top: 40px;
   align-items: start;
+}
+.film-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
 }
 .film-card {
   margin: 0;
