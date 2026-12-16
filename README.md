@@ -20,7 +20,7 @@ Deployed from `main` (repository root) via GitHub Pages; every push republishes 
 │   ├── assets/detail.js       # reading progress, section nav, citation copy
 │   ├── figures/*.webp         # paper figures, web-sized (10 files, ~570 KB total)
 │   └── video/
-│       ├── film-trailer.mp4            # 74 s 3D trailer (1280×720, ~13 MB)
+│       ├── film-trailer.mp4            # 74 s 3D trailer (1280×720, ~14 MB)
 │       ├── protscribe-short.mp4        # 95 s film   (1280×720, ~3.6 MB)
 │       ├── protscribe.mp4              # full brief  (4:45,  1280×720, ~11 MB)
 │       ├── protscribe-short-poster.jpg
@@ -40,6 +40,15 @@ Two registers, one system. The **home stage** is a dark, cinematic WebGL scene; 
 and the report page — is an editorial paper theme.
 
 ### The stage (home)
+
+The film is rendered from the same geometry with **Remotion + @remotion/three**. Two rendering
+constraints are load-bearing and documented here because both show up as flicker:
+
+- **Deterministic attributes.** No `Math.random()` in geometry: every frame must be reproducible
+  across pages, otherwise the point twinkle re-rolls per rendered frame.
+- **`--concurrency=1`.** Headless Chrome renders WebGL across two tabs at once; the tabs do not
+  agree on the canvas state, which shows up as alternate frames bright/dark. One tab, no flicker.
+
 
 - **Real geometry.** `assets/data/protein.json` holds a Cα trace (256 residues, radius of gyration
   normalised to 1) exported from a mmCIF structure, plus a Fibonacci-sphere layout and 2-NN edges

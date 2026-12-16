@@ -325,53 +325,36 @@ body.no-gl .stage-fallback {
 .film {
   padding: 8px 0 96px;
 }
-.film-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 26px;
-  margin-top: 40px;
-  align-items: start;
+.film-card--solo {
+  max-width: 1020px;
+  margin: 40px auto 0;
 }
-.film-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-}
-.film-card {
-  margin: 0;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-.film-card video {
-  display: block;
+.film-card--solo video {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  background: #04070c;
-  object-fit: cover;
 }
 .film-card figcaption {
-  padding: 12px 16px 14px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ink-faint);
-  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  justify-content: space-between;
+  align-items: baseline;
 }
-.film-card figcaption b {
-  color: var(--ink-soft);
-  font-weight: 600;
+.film-more {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+.film-more a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 3px;
+}
+.film-more a:hover {
+  text-decoration-color: var(--accent);
 }
 
 /* --------------------------------------------------------------- responsive */
-
-@media (max-width: 1000px) {
-  .film-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 
 @media (max-width: 820px) {
   .stage {
