@@ -82,8 +82,11 @@ Warm off-white stock, deep teal accent, near-black ink.
   lockup shrinks, below 820 px it becomes the emblem and the full lockup moves into the menu.
 - **Works card**: the paper's **Figure 2** on its own paper colour at 16:9, so it fills the card
   media edge to edge. The `Technical report` tag is a link to the bioRxiv preprint
-  (<https://www.biorxiv.org/content/10.64898/2026.12.01.770703v7>); the rest of the card opens the
+  (<https://www.biorxiv.org/content/10.64898/2026.12.01.770703>); the rest of the card opens the
   report page, using a stretched link so the two targets never nest.
+- **Preprint links are deliberately versionless.** `…/770703` and `…/770703.full.pdf` redirect to
+  whatever version is current on bioRxiv, so a new revision does not require another site update.
+  Do not add `v1`/`v7` suffixes back.
 - **Home narrative**: the hero states the research thesis (design from failure), names the group and
   its collaborators, and closes on one line — *“Failure, once it can be named, becomes curriculum.”*
   An **About** section follows Works with three commitments (supervision as the bottleneck; a failure
