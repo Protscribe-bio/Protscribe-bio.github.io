@@ -82,7 +82,7 @@ Warm off-white stock, deep teal accent, near-black ink.
   lockup shrinks, below 820 px it becomes the emblem and the full lockup moves into the menu.
 - **Works card**: the paper's **Figure 2** on its own paper colour at 16:9, so it fills the card
   media edge to edge. The `Technical report` tag is a link to the bioRxiv preprint
-  (<https://www.biorxiv.org/content/10.64898/2026.12.01.770703v6>); the rest of the card opens the
+  (<https://www.biorxiv.org/content/10.64898/2026.12.01.770703v7>); the rest of the card opens the
   report page, using a stretched link so the two targets never nest.
 - **Home narrative**: the hero states the research thesis (design from failure), names the group and
   its collaborators, and closes on one line — *“Failure, once it can be named, becomes curriculum.”*
